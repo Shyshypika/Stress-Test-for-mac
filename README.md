@@ -4,7 +4,8 @@ A macOS desktop app built with Electron and JavaScript for bounded CPU, memory, 
 
 ## Download
 
-[Download the latest Apple Silicon DMG](https://github.com/Shyshypika/Stress-Test-for-mac/releases/latest/download/Mac.Stress.Test-1.0.0-arm64.dmg)
+[Download the Apple Silicon DMG](https://github.com/Shyshypika/Stress-Test-for-mac/releases/latest/download/Mac.Stress.Test-1.0.0-arm64.dmg)
+[Download the ZIP app bundle](https://github.com/Shyshypika/Stress-Test-for-mac/releases/download/v1.1.0/Mac-Stress-Test-1.0.0-arm64.zip)
 
 ## Run and build
 
