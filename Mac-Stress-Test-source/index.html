@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+    <title>Mac Stress Test</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <div class="eyebrow">SYSTEM LOAD TOOL</div>
+        <h1>Mac Stress Test</h1>
+        <p class="subtitle">Run a short, controlled hardware stress test.</p>
+      </header>
+
+      <section class="card">
+        <fieldset class="workloads">
+          <legend class="section-label">Tests (selected tests run together)</legend>
+          <label><input type="checkbox" name="workload" value="cpu" checked> CPU</label>
+          <label><input type="checkbox" name="workload" value="memory"> Memory</label>
+          <label><input type="checkbox" name="workload" value="gpu"> GPU</label>
+          <label><input type="checkbox" name="workload" value="disk"> Disk</label>
+        </fieldset>
+        <p id="workload-help" class="hint">CPU tests use all logical cores.</p>
+
+        <div class="setting">
+          <div class="setting-heading">
+            <label for="duration">Duration</label>
+            <output id="duration-value">30 seconds</output>
+          </div>
+          <input id="duration" type="range" min="10" max="300" step="10" value="30">
+        </div>
+
+        <div id="memory-setting" class="setting hidden">
+          <div class="setting-heading">
+            <label for="memory">Memory allocation</label>
+            <output id="memory-value">256 MB</output>
+          </div>
+          <input id="memory" type="range" min="128" max="1024" step="128" value="256">
+          <p id="memory-limit" class="hint">A safety reserve is kept free for macOS and other apps.</p>
+        </div>
+      </section>
+
+      <section class="status-card">
+        <div class="thermal-row">
+          <span id="thermal-indicator" class="thermal-indicator checking"></span>
+          <span>macOS thermal pressure</span>
+          <strong id="thermal-state">Checking…</strong>
+        </div>
+        <p id="thermal-detail" class="hint">Thermal state comes from macOS.</p>
+        <div class="temperature-row">
+          <span>CPU temperature</span>
+          <strong id="cpu-temperature">Checking…</strong>
+        </div>
+        <p id="temperature-detail" class="hint">Waiting for a sensor reading.</p>
+        <div class="status-heading">
+          <span id="status-indicator" class="indicator"></span>
+          <span id="status-text">Ready</span>
+          <span id="elapsed" class="elapsed"></span>
+        </div>
+        <div id="gpu-metrics" class="gpu-metrics hidden">
+          <div><span>Current FPS</span><strong id="gpu-fps">—</strong></div>
+          <div><span>Average FPS</span><strong id="gpu-average-fps">—</strong></div>
+        </div>
+        <canvas id="gpu-canvas" class="gpu-canvas hidden" width="320" height="180" aria-label="GPU stress-test visualization"></canvas>
+        <div id="progress-track" class="progress-track hidden">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="status-detail" class="hint">Tests stop automatically when the timer ends.</p>
+      </section>
+
+      <section class="metrics-card">
+        <div class="metrics-heading">
+          <h2>System history</h2>
+          <span>Last 60 seconds</span>
+        </div>
+        <canvas id="metrics-chart" width="520" height="240" aria-label="Recent CPU, memory, temperature, and GPU frame-rate history"></canvas>
+      </section>
+
+      <aside class="notice">
+        <strong>Before you start</strong>
+        <p>Selected tests run concurrently. Memory tests are limited by installed and available RAM; at least 20% of available RAM and the greater of 2 GB or 15% of installed RAM stay reserved. Disk tests write at most 128 MB to a temporary file and remove it afterward.</p>
+        <p>For a cooling check, select CPU and GPU together. The test stops automatically at Serious or Critical thermal pressure; it will not disable macOS thermal protections or deliberately overheat your Mac.</p>
+        <p id="system-info" class="hint"></p>
+      </aside>
+
+      <footer>
+        <span class="hint">Tests are time-limited and can be stopped.</span>
+        <button id="run-button" class="primary">Start Tests</button>
+      </footer>
+      <div id="error-message" class="error hidden" role="alert"></div>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

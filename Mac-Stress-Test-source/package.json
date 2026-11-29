@@ -1,0 +1,48 @@
+{
+  "name": "mac-stress-test",
+  "version": "1.0.0",
+  "description": "A controlled concurrent CPU, memory, GPU, and disk stress-test app for macOS",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:icon": "bash scripts/build-icons.sh",
+    "build:thermal": "clang -fobjc-arc -framework Foundation -framework CoreFoundation -framework IOKit native/thermal-state.m -o native/thermal-state",
+    "build:mac": "npm run build:thermal && npm run build:icon && electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.macstresstest.electron",
+    "productName": "Mac Stress Test",
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.utilities"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "stress-worker.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/thermal-state",
+        "to": "thermal-state"
+      }
+    ],
+    "dmg": {
+      "title": "Mac Stress Test ${version}",
+      "contents": [
+        { "x": 130, "y": 170, "type": "file" },
+        { "x": 410, "y": 170, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
+}
